@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b16">
+<title>JARVIS — Bhavesh AI</title>
+<style>
+:root{--cyan:#39d9ff;--blue:#168bff;--bg:#050b16;--muted:#91a9bd}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 38%,#102d49 0,#081526 32%,#030711 75%);color:#eaf8ff;font-family:Arial,sans-serif;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.app{width:min(100%,520px);min-height:100vh;padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+.top{width:100%;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;letter-spacing:2px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#35e69a;box-shadow:0 0 12px #35e69a;margin-right:7px}
+.brand{margin-top:20px;font-size:30px;letter-spacing:7px;font-weight:700;text-shadow:0 0 20px #168bff}
+.sub{font-size:11px;letter-spacing:4px;color:var(--cyan);margin-top:8px}
+.core-wrap{position:relative;width:250px;height:250px;display:grid;place-items:center;margin:18px auto}
+.core{width:156px;height:156px;border:2px solid var(--cyan);border-radius:50%;box-shadow:0 0 20px #168bff,inset 0 0 25px #168bff66;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#1a7dbb55,#07182a 68%)}
+.core:before,.core:after{content:"";position:absolute;border:1px solid #39d9ff88;border-radius:50%;inset:-18px}
+.core:after{inset:-34px;border-color:#168bff66}
+.arc{position:absolute;inset:0;border:2px dashed #39d9ff66;border-radius:50%;animation:spin 18s linear infinite}
+.arc.two{inset:12px;border-style:solid;border-color:#168bff88 transparent #168bff88 transparent;animation-direction:reverse;animation-duration:10s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.eye{font-size:45px;color:#baf5ff;text-shadow:0 0 22px var(--cyan)}
+.listening .core{box-shadow:0 0 38px #39d9ff,inset 0 0 35px #168bff99}
+.listening .arc{animation-duration:3s}
+.status{font-size:13px;letter-spacing:2px;color:var(--cyan);min-height:20px}
+.response{width:100%;min-height:74px;margin:14px 0;padding:16px;border:1px solid #1c5274;border-radius:14px;background:#061322bb;color:#d8f3ff;line-height:1.5;font-size:14px}
+.mic{width:76px;height:76px;border-radius:50%;border:2px solid var(--cyan);background:linear-gradient(145deg,#123e61,#07111f);color:white;font-size:28px;box-shadow:0 0 22px #168bff88;cursor:pointer}
+.mic:active{transform:scale(.96)}
+.hint{font-size:11px;color:var(--muted);line-height:1.6;max-width:330px;margin-top:14px}
+.bottom{font-size:10px;color:#66839b;letter-spacing:2px;margin-top:20px}
+</style>
+</head>
+<body>
+<main class="app" id="app">
+  <div class="top"><span><i class="dot"></i>SYSTEM ONLINE</span><span>BHAVESH AI</span></div>
+  <section>
+    <div class="brand">J.A.R.V.I.S.</div>
+    <div class="sub">PERSONAL VOICE ASSISTANT</div>
+    <div class="core-wrap" id="coreWrap">
+      <div class="arc"></div><div class="arc two"></div>
+      <div class="core"><div class="eye">◉</div></div>
+    </div>
+    <div class="status" id="status">TAP THE MIC TO SPEAK</div>
+    <div class="response" id="response">Hello Bhavesh. I am ready. Press the microphone and try saying “time”, “date”, or “open YouTube”.</div>
+    <button class="mic" id="mic" aria-label="Start voice assistant">🎙️</button>
+    <div class="hint">Try: “What time is it?”, “What is today's date?”, “Open YouTube”, or “Search weather”.<br>Use Chrome and allow microphone access when asked.</div>
+  </section>
+  <div class="bottom">JARVIS • BHAVESH AI • V1.0</div>
+</main>
+<script>
+const statusEl=document.getElementById('status');
+const responseEl=document.getElementById('response');
+const app=document.getElementById('app');
+const mic=document.getElementById('mic');
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+function say(text){
+  responseEl.textContent=text;
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='hi-IN'; u.rate=0.95;
+    speechSynthesis.speak(u);
+  }
+}
+function handleCommand(raw){
+  const q=raw.toLowerCase().trim();
+  statusEl.textContent='COMMAND RECEIVED';
+  if(q.includes('time')||q.includes('समय')||q.includes('टाइम')){
+    say('Abhi samay hai '+new Date().toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'}));
+  }else if(q.includes('date')||q.includes('तारीख')||q.includes('दिनांक')){
+    say('Aaj ki tareekh hai '+new Date().toLocaleDateString('hi-IN',{day:'numeric',month:'long',year:'numeric'}));
+  }else if(q.includes('youtube')){
+    say('YouTube khol raha hoon.');
+    window.open('https://www.youtube.com','_blank');
+  }else if(q.includes('google')){
+    say('Google khol raha hoon.');
+    window.open('https://www.google.com','_blank');
+  }else if(q.startsWith('search ')||q.startsWith('खोजो ')){
+    const term=q.replace(/^search\s+/,'').replace(/^खोजो\s+/,'');
+    say(term+' ke liye search kar raha hoon.');
+    window.open('https://www.google.com/search?q='+encodeURIComponent(term),'_blank');
+  }else if(q.includes('hello')||q.includes('नमस्ते')||q.includes('हेलो')){
+    say('Namaste Bhavesh. Main aapka JARVIS assistant hoon.');
+  }else{
+    say('Maine suna: '+raw+'. Is starter version mein abhi time, date aur web commands available hain. AI chat feature agle step mein jodenge.');
+  }
+}
+if(!SpeechRecognition){
+  statusEl.textContent='VOICE INPUT NOT SUPPORTED';
+  responseEl.textContent='Please open this page in Google Chrome on Android. Voice recognition may not work in every browser.';
+  mic.disabled=true;
+}else{
+  const recognition=new SpeechRecognition();
+  recognition.lang='hi-IN';
+  recognition.interimResults=false;
+  recognition.maxAlternatives=1;
+  recognition.onstart=()=>{app.classList.add('listening');statusEl.textContent='LISTENING...';responseEl.textContent='Boliye Bhavesh...';};
+  recognition.onresult=(event)=>handleCommand(event.results[0][0].transcript);
+  recognition.onerror=(event)=>{statusEl.textContent='MICROPHONE ERROR';say('Microphone kaam nahi kar raha. Browser settings mein microphone permission allow karein.');};
+  recognition.onend=()=>{app.classList.remove('listening');if(statusEl.textContent==='LISTENING...')statusEl.textContent='TAP THE MIC TO SPEAK';};
+  mic.addEventListener('click',()=>{try{recognition.start();}catch(e){statusEl.textContent='PLEASE WAIT';}});
+}
+</script>
+</body>
+</html>
