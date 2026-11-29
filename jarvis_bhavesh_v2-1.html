@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="hi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030914"><title>JARVIS 2.0 — Bhavesh AI</title>
+<style>
+:root{--cyan:#42e8ff;--blue:#168bff;--gold:#f3b94f}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#e8faff;background:radial-gradient(ellipse at 50% 42%,#123957 0,#071729 34%,#020610 76%);font-family:Arial,sans-serif}
+.app{width:min(100%,560px);min-height:100vh;margin:auto;padding:18px 18px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center}
+header{width:100%;display:flex;justify-content:space-between;align-items:center;color:#a5c6d8;font-size:10px;letter-spacing:2px}.live{display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#48f0a0;box-shadow:0 0 12px #48f0a0}
+h1{font-size:clamp(28px,8vw,42px);letter-spacing:8px;margin:24px 0 4px;text-shadow:0 0 18px #168bff}.subtitle{font-size:10px;letter-spacing:4px;color:var(--cyan)}
+.reactor{width:270px;height:270px;max-width:80vw;max-height:80vw;position:relative;display:grid;place-items:center;margin:20px auto 8px}
+.ring{position:absolute;border-radius:50%;border:1px solid #42e8ff88;inset:0}.ring.r2{inset:15px;border:2px dashed #42e8ff88;animation:spin 18s linear infinite}.ring.r3{inset:32px;border:2px solid transparent;border-top-color:var(--gold);border-bottom-color:var(--cyan);animation:spin 7s linear infinite reverse}.ring.r4{inset:53px;border:1px dotted #42e8ff;animation:spin 12s linear infinite}.ring.r5{inset:72px;border:1px solid #168bff;box-shadow:inset 0 0 20px #168bff55,0 0 25px #168bff55}
+.tick{position:absolute;width:100%;height:100%;border-radius:50%;background:repeating-conic-gradient(#42e8ff 0deg 1deg,transparent 1deg 15deg);mask:radial-gradient(farthest-side,transparent 95%,#000 96%);opacity:.55}
+@keyframes spin{to{transform:rotate(360deg)}}.reactor-core{width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,#bafaff 0,#37cfff 12%,#0871bb 38%,#061a32 72%);border:3px solid #b9faff;box-shadow:0 0 18px var(--cyan),0 0 55px #168bff;display:grid;place-items:center;color:#031426;font-size:30px;font-weight:bold}
+.listening .reactor-core{box-shadow:0 0 28px var(--cyan),0 0 85px #168bff;animation:pulse .8s ease-in-out infinite alternate}.listening .r2{animation-duration:3s}@keyframes pulse{to{transform:scale(1.08);filter:brightness(1.35)}}
+.status{color:var(--cyan);font-size:12px;letter-spacing:2px;min-height:18px;margin:10px 0}.clock{font-size:13px;color:#91b4c9;letter-spacing:2px;margin:4px 0 12px}
+.response{width:100%;min-height:76px;padding:15px;border:1px solid #1a6382;border-radius:13px;background:linear-gradient(120deg,#061526ef,#0a2236dd);color:#e4f9ff;font-size:14px;line-height:1.55}
+.controls{display:flex;align-items:center;justify-content:center;gap:15px;margin:18px 0 12px}.mic{width:76px;height:76px;border-radius:50%;border:2px solid var(--cyan);background:radial-gradient(circle,#14527a,#061426 70%);color:white;font-size:29px;box-shadow:0 0 24px #168bff88;cursor:pointer}
+.lang{background:#071a2b;color:#d8f7ff;border:1px solid #267899;border-radius:20px;padding:10px 12px;font-size:12px}.quick{width:100%;display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:8px}.quick button{background:#07182a;color:#c9f5ff;border:1px solid #164d6b;border-radius:10px;padding:11px 8px;font-size:12px}
+.hint{font-size:10px;line-height:1.5;color:#7899ad;margin:14px 0 4px}footer{font-size:9px;color:#55748a;letter-spacing:2px;margin-top:18px}
+</style></head><body>
+<main class="app" id="app"><header><span class="live"><i class="dot"></i>SYSTEM ONLINE</span><span>BHAVESH AI • V2.0</span></header>
+<section style="width:100%"><h1>J.A.R.V.I.S.</h1><div class="subtitle">PERSONAL AI INTERFACE</div>
+<div class="reactor"><div class="tick"></div><div class="ring"></div><div class="ring r2"></div><div class="ring r3"></div><div class="ring r4"></div><div class="ring r5"></div><div class="reactor-core">AI</div></div>
+<div class="status" id="status">SYSTEM READY • TAP MIC TO SPEAK</div><div class="clock" id="clock"></div>
+<div class="response" id="response">Namaste Bhavesh! Main JARVIS 2.0 hoon. Mic dabakar Hindi, Marathi ya English mein command boliye.</div>
+<div class="controls"><select class="lang" id="lang" aria-label="Voice language"><option value="hi-IN">हिन्दी</option><option value="mr-IN">मराठी</option><option value="en-IN">English</option></select><button class="mic" id="mic" aria-label="Speak">🎙️</button></div>
+<div class="quick"><button data-cmd="time">🕒 Time batao</button><button data-cmd="date">📅 Aaj ki date</button><button data-cmd="youtube">▶ Open YouTube</button><button data-cmd="google">🌐 Open Google</button></div>
+<div class="hint">Voice input browser aur internet support par depend karta hai. Microphone permission allow karein. Mic dabakar ek command boliye.</div></section>
+<footer>JARVIS 2.0 • BHAVESH AI • PERSONAL PROJECT</footer></main>
+<script>
+const app=document.getElementById('app'),statusEl=document.getElementById('status'),responseEl=document.getElementById('response'),langEl=document.getElementById('lang');
+function updateClock(){const d=new Date();document.getElementById('clock').textContent=d.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})+' • '+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}setInterval(updateClock,1000);updateClock();
+function speak(text){responseEl.textContent=text;if('speechSynthesis'in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=langEl.value;u.rate=.94;speechSynthesis.speak(u);}}
+function command(raw){const q=raw.toLowerCase().trim();statusEl.textContent='COMMAND RECEIVED';
+if(q.includes('time')||q.includes('समय')||q.includes('टाइम')||q.includes('वेळ'))speak('Abhi samay hai '+new Date().toLocaleTimeString(langEl.value,{hour:'numeric',minute:'2-digit'}));
+else if(q.includes('date')||q.includes('तारीख')||q.includes('दिनांक')||q.includes('आजची'))speak('Aaj ki tareekh hai '+new Date().toLocaleDateString(langEl.value,{day:'numeric',month:'long',year:'numeric'}));
+else if(q.includes('youtube')){speak('YouTube khol raha hoon.');setTimeout(()=>window.open('https://www.youtube.com','_blank'),500);}
+else if(q.includes('google')){speak('Google khol raha hoon.');setTimeout(()=>window.open('https://www.google.com','_blank'),500);}
+else if(q.startsWith('search ')||q.startsWith('खोजो ')||q.startsWith('शोध ')){const term=q.replace(/^(search|खोजो|शोध)\s+/,'');speak('Search kar raha hoon: '+term);setTimeout(()=>window.open('https://www.google.com/search?q='+encodeURIComponent(term),'_blank'),500);}
+else if(q.includes('hello')||q.includes('नमस्ते')||q.includes('नमस्कार')||q.includes('हेलो'))speak('Namaste Bhavesh! Main aapka JARVIS assistant hoon.');
+else speak('Maine suna: '+raw+'. Is version mein time, date, Google aur YouTube commands available hain.');}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SR){const rec=new SR();rec.interimResults=false;rec.maxAlternatives=1;rec.onstart=()=>{app.classList.add('listening');statusEl.textContent='LISTENING • BOLEIN';responseEl.textContent='Main sun raha hoon...';};rec.onresult=e=>command(e.results[0][0].transcript);rec.onerror=()=>{statusEl.textContent='MIC ERROR';speak('Microphone permission check karein aur dobara koshish karein.');};rec.onend=()=>{app.classList.remove('listening');if(statusEl.textContent.startsWith('LISTENING'))statusEl.textContent='SYSTEM READY • TAP MIC TO SPEAK';};document.getElementById('mic').onclick=()=>{rec.lang=langEl.value;try{rec.start();}catch(e){statusEl.textContent='PLEASE WAIT';}};}else{statusEl.textContent='VOICE INPUT NOT SUPPORTED';document.getElementById('mic').disabled=true;}
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>command(b.dataset.cmd));
+</script></body></html>
