@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06111f">
+<title>BHAVESH AI — JARVIS 3.0</title>
+<style>
+:root{--cyan:#54eaff;--blue:#168cff;--gold:#ffc85a;--bg:#030914;--panel:rgba(9,27,47,.88);--line:rgba(84,234,255,.32);--text:#e9f8ff;--muted:#9ab7c9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 25%,#10345b 0,#07172b 35%,#030914 75%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid var(--line);letter-spacing:2px;font-size:12px;color:var(--muted)}
+.online{color:#6affb1}.online:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#6affb1;margin-right:8px;box-shadow:0 0 12px #6affb1}
+main{max-width:900px;margin:auto;padding:28px 16px 50px;text-align:center}.eyebrow{letter-spacing:6px;color:var(--cyan);font-size:12px;margin-top:6px}h1{font-size:clamp(34px,8vw,64px);letter-spacing:clamp(5px,2vw,15px);margin:12px 0 0;text-shadow:0 0 22px #4bdfff}
+.orb-wrap{height:310px;display:grid;place-items:center;position:relative;margin:10px auto}.ring{position:absolute;border:1px solid rgba(84,234,255,.55);border-radius:50%;width:280px;height:280px;animation:spin 18s linear infinite}.ring:before,.ring:after{content:"";position:absolute;inset:16px;border:2px dashed rgba(84,234,255,.45);border-radius:50%}.ring:after{inset:42px;border-style:solid;border-color:transparent var(--gold) transparent var(--cyan);animation:spin 8s linear infinite reverse}.core{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#8df8ff,#087acb 45%,#03152d 75%);border:5px solid #9af5ff;box-shadow:0 0 25px #00bfff,0 0 70px #087acb,inset 0 0 25px #00152c;font-size:35px;font-weight:800;color:#00152b;z-index:1}.listening .core{animation:pulse .9s infinite alternate}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{to{box-shadow:0 0 45px #65f6ff,0 0 100px #087acb,inset 0 0 25px #00152c;transform:scale(1.05)}}
+.status{color:var(--cyan);letter-spacing:3px;font-size:13px;margin:4px 0 18px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 8px 35px #0006;text-align:left}
+#chat{height:220px;overflow:auto;display:flex;flex-direction:column;gap:10px}.msg{padding:11px 14px;border-radius:14px;max-width:90%;line-height:1.5;white-space:pre-wrap}.bot{align-self:flex-start;background:#102b43;border:1px solid #1d6680}.user{align-self:flex-end;background:#123c61;border:1px solid #268ac1}
+.controls{display:flex;gap:10px;margin-top:14px}.controls input{min-width:0;flex:1;background:#061727;border:1px solid var(--line);border-radius:12px;padding:14px;color:white;font-size:15px;outline:none}.btn{border:1px solid var(--cyan);background:linear-gradient(135deg,#0a527d,#09233d);color:white;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer}.btn:active{transform:scale(.97)}.mic{width:76px;height:76px;border-radius:50%;font-size:28px;display:block;margin:18px auto;background:radial-gradient(circle,#167fb4,#071a31);box-shadow:0 0 20px #16cfff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.tile{background:#071b2d;border:1px solid var(--line);padding:14px;border-radius:13px;color:#d9f7ff;text-align:center;cursor:pointer}.tile small{display:block;color:var(--muted);margin-top:4px}
+footer{color:#7695a8;font-size:12px;text-align:center;padding:24px}
+@media(max-width:520px){header{padding:14px 16px}.ring{width:250px;height:250px}.orb-wrap{height:280px}.controls{flex-wrap:wrap}.controls input{flex-basis:100%}.btn{flex:1}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><span class="online">SYSTEM ONLINE</span><span>BHAVESH AI • V3.0</span></header>
+<main>
+  <h1>J.A.R.V.I.S.</h1><div class="eyebrow">PERSONAL AI INTERFACE</div>
+  <div class="orb-wrap" id="orbWrap"><div class="ring"></div><div class="core">AI</div></div>
+  <div class="status" id="status">SYSTEM READY • TAP MIC TO SPEAK</div>
+  <section class="card">
+    <div id="chat" aria-live="polite"><div class="msg bot">Namaste Bhavesh! Main BHAVESH AI hoon. Mic dabakar Hindi, Marathi ya English mein baat kijiye.</div></div>
+    <div class="controls">
+      <input id="prompt" placeholder="Yahan apna message likho..." autocomplete="off">
+      <button class="btn" id="send">SEND ➤</button>
+      <button class="btn" id="clear" title="Chat clear">CLEAR</button>
+    </div>
+    <button class="btn mic" id="mic" aria-label="Speak">🎙️</button>
+  </section>
+  <div class="grid">
+    <button class="tile" id="time">🕒 Time batao<small>Current local time</small></button>
+    <button class="tile" id="date">📅 Aaj ki date<small>Today's date</small></button>
+    <button class="tile" id="weather">🌦️ Live weather<small>Location permission required</small></button>
+    <button class="tile" id="search">🌐 Internet search<small>Google search</small></button>
+    <button class="tile" id="memory">💾 Memory<small>Saved preferences</small></button>
+    <button class="tile" id="forget">🧹 Clear memory<small>Remove saved details</small></button>
+  </div>
+</main>
+<footer>BHAVESH AI • JARVIS 3.0 — Voice features depend on browser and device support.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const chat=$('chat'),status=$('status'),wrap=$('orbWrap');
+function add(text,who='bot'){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight}
+function speak(text){if(!('speechSynthesis'in window))return; speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='hi-IN';u.rate=.96;u.pitch=1.12;const voices=speechSynthesis.getVoices();const v=voices.find(x=>/^hi(-|_)/i.test(x.lang))||voices.find(x=>/female|woman/i.test(x.name));if(v)u.voice=v;speechSynthesis.speak(u)}
+function answer(q){const s=q.toLowerCase();let a;
+if(/namaste|hello|hi\b|hey/.test(s))a='Namaste Bhavesh! Main aapki kya madad kar sakta hoon?';
+else if(/tumhara naam|your name|naam kya/.test(s))a='Mera naam BHAVESH AI hai. Main aapka personal assistant hoon.';
+else if(/time|samay|kitne baje/.test(s))a='Abhi '+new Date().toLocaleTimeString('hi-IN',{hour:'numeric',minute:'2-digit'})+' baj rahe hain.';
+else if(/date|tarikh|tareekh|aaj kya din/.test(s))a='Aaj '+new Date().toLocaleDateString('hi-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' hai.';
+else if(/weather|mausam|barish|temperature/.test(s)){getWeather();return 'Mausam ki jaankari la raha hoon. Location permission allow kijiye.'}
+else if(/search|google|internet/.test(s)){const term=q.replace(/google|search|internet par|dhundo|khojo/gi,'').trim()||q;window.open('https://www.google.com/search?q='+encodeURIComponent(term),'_blank');a='Google par search khol diya hai.'}
+else if(/memory|yaad/.test(s)){const m=localStorage.getItem('bhavesh_memory')||'Abhi koi memory save nahi hai.';a='Memory: '+m}
+else if(/help|madad|kya kar/.test(s))a='Main time, date, weather aur Google search kar sakta hoon. Aap message type karein ya mic dabayein.';
+else a='Main aapki baat samajhne ki koshish kar raha hoon. Is version mein basic commands chalti hain; advanced AI brain ke liye secure AI API/backend connect karna hoga.';
+add(a);speak(a);return a}
+function send(){const q=$('prompt').value.trim();if(!q)return;$('prompt').value='';add(q,'user');answer(q)}
+$('send').onclick=send;$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter')send()});
+$('clear').onclick=()=>{chat.innerHTML='';add('Chat clear ho gayi. Namaste Bhavesh!')};
+$('time').onclick=()=>{const a='Abhi '+new Date().toLocaleTimeString('hi-IN')+' baj rahe hain.';add(a);speak(a)};
+$('date').onclick=()=>{const a='Aaj '+new Date().toLocaleDateString('hi-IN',{weekday:'long',year:'numeric',month:'long',day:'numeric'})+' hai.';add(a);speak(a)};
+$('search').onclick=()=>{const q=prompt('Google par kya search karna hai?');if(q)window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank')};
+$('memory').onclick=()=>{const m=localStorage.getItem('bhavesh_memory')||'Koi memory save nahi hai.';add('Saved memory: '+m)};
+$('forget').onclick=()=>{localStorage.removeItem('bhavesh_memory');add('Is browser mein saved memory clear kar di gayi.')};
+function getWeather(){if(!navigator.geolocation){add('Is browser mein location support nahi hai.');return}status.textContent='GETTING WEATHER...';navigator.geolocation.getCurrentPosition(async p=>{try{const {latitude,longitude}=p.coords;const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m`);const d=await r.json(),c=d.current;const a=`Abhi temperature ${c.temperature_2m}°C hai. Feels like ${c.apparent_temperature}°C, humidity ${c.relative_humidity_2m}% aur wind ${c.wind_speed_10m} km/h hai.`;add(a);speak(a)}catch(e){add('Weather load nahi hua. Internet connection check karein.')}status.textContent='SYSTEM READY • TAP MIC TO SPEAK'},()=>{add('Weather ke liye location permission allow karni hogi.');status.textContent='SYSTEM READY'})}
+$('weather').onclick=getWeather;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec;
+if(SR){rec=new SR();rec.lang='hi-IN';rec.interimResults=false;rec.onstart=()=>{wrap.classList.add('listening');status.textContent='LISTENING... BOLO BHAvesh'};rec.onend=()=>{wrap.classList.remove('listening');status.textContent='SYSTEM READY • TAP MIC TO SPEAK'};rec.onerror=()=>add('Mic use nahi ho paya. Browser microphone permission check karein.');rec.onresult=e=>{const q=e.results[0][0].transcript;$('prompt').value=q;add(q,'user');answer(q)}}else{$('mic').disabled=true;$('mic').textContent='🚫';}
+$('mic').onclick=()=>{if(!rec){add('Aapka browser voice recognition support nahi karta. Chrome mein try karein.');return}try{rec.start()}catch(e){add('Mic pehle se active hai. Boliye.')}}
+if('speechSynthesis'in window)speechSynthesis.onvoiceschanged=()=>{};
+</script>
+</body>
+</html>
